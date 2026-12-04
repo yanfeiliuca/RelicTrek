@@ -77,7 +77,7 @@ def find_html_files(root: str) -> list:
                 full = os.path.join(dirpath, f)
                 rel = os.path.relpath(full, root).replace("\\", "/")
                 # Skip files in .git or scripts directories. Keep root index handled separately.
-                if rel.startswith(".") or "scripts/" in rel:
+                if rel.startswith(".") or "scripts/" in rel or rel == "404.html":
                     continue
                 if rel != "index.html" and is_redirect_like(full):
                     continue
